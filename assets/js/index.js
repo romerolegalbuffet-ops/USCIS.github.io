@@ -5,26 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchBox = document.querySelector('header .search-box') || document.querySelector('.search-box');
     const searchBtn = document.querySelector('.search-btn');
 
-    function performSearch() {
-        if (!searchBox) return;
-        const query = (searchBox.value || '').trim();
-        if (query) {
-            alert(`Búsqueda realizada: "${query}"\n\nEn un sitio real, esto mostraría resultados para tu búsqueda.`);
-        } else {
-            alert('Por favor, escribe algo para buscar.');
-        }
-    }
-
-    if (searchBtn) {
-        searchBtn.addEventListener('click', performSearch);
-    }
-
-    if (searchBox) {
-        searchBox.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') performSearch();
-        });
-    }
-
     // --- Campo A-Number: mantener prefijo "A-" y permitir solo dígitos ---
     (function setupANumberInput() {
         const prefix = 'A-';
